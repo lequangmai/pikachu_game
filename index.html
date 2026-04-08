@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pikachu Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- HUD -->
+        <header id="hud" class="hidden">
+            <div class="hud-item label-level">Level <span id="level-display">1</span></div>
+            <div class="hud-item label-score">Score <span id="score-display">0</span></div>
+            <div class="hud-item label-timer">
+                <div id="timer-bar">
+                    <div id="timer-fill"></div>
+                </div>
+            </div>
+            <div class="hud-item button-group">
+                <button id="btn-hint" class="action-btn" title="Hint (H)">💡</button>
+                <button id="btn-shuffle" class="action-btn" title="Shuffle (S)">🔀</button>
+                <button id="btn-pause" class="action-btn" title="Pause (P)">⏸️</button>
+            </div>
+        </header>
+
+        <!-- Main Board -->
+        <main id="board-container" class="hidden">
+            <svg id="lines-svg"></svg>
+            <div id="game-board"></div>
+        </main>
+
+        <!-- Screens -->
+        <!-- Start Screen -->
+        <section id="screen-start" class="screen visible">
+            <div class="panel">
+                <h1 class="logo-title">Pikachu <br><span>Connect</span></h1>
+                <p>Connect matching pairs to clear the board.<br>Paths can have up to 2 turns!</p>
+                <div class="menu-actions">
+                    <button id="btn-start" class="primary-btn">Play Game</button>
+                    <button id="btn-settings-open" class="secondary-btn">Settings</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Setting Screen -->
+        <section id="screen-settings" class="screen hidden">
+            <div class="panel">
+                <h2>Settings</h2>
+                <div class="setting-list">
+                    <div class="setting-item">
+                        <label for="toggle-sfx">Sound Effects</label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-sfx" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="toggle-music">Music</label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-music" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="toggle-theme">Dark Mode</label>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-theme" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="menu-actions">
+                    <button id="btn-settings-close" class="primary-btn">Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pause Screen -->
+        <section id="screen-pause" class="screen hidden">
+            <div class="panel glass">
+                <h2>Game Paused</h2>
+                <div class="menu-actions">
+                    <button id="btn-resume" class="primary-btn">Resume</button>
+                    <button id="btn-quit" class="secondary-btn">Quit to Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Over Screen -->
+        <section id="screen-gameover" class="screen hidden">
+            <div class="panel">
+                <h2 id="end-title" class="danger-text">Time's Up!</h2>
+                <p class="final-stats">Final Score: <span id="final-score">0</span></p>
+                <div class="menu-actions">
+                    <button id="btn-retry" class="primary-btn">Try Again</button>
+                    <button id="btn-menu" class="secondary-btn">Main Menu</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Next Level Screen -->
+        <section id="screen-level-complete" class="screen hidden">
+            <div class="panel">
+                <h2 class="success-text">Level Cleared!</h2>
+                <p class="final-stats">Current Score: <span id="level-score">0</span></p>
+                <div class="menu-actions">
+                    <button id="btn-next-level" class="primary-btn">Next Level</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Feedback Element for floating texts -->
+    <div id="feedback-layer"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/pathfinder.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
